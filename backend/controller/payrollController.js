@@ -2,9 +2,6 @@ const Payroll = require("../models/payrollModels");
 
 
 const addSalary = async (req , res)=>{
-
-    console.log(req.body);
-    console.log(req.path , req.method , req.params.userid);
     const userid = req.params.userid ;
     const {salary , message} = req.body ;
 
@@ -73,11 +70,9 @@ const resetBounceAndDeductin = async (req , res) =>{
     }
 }
 const getAllPayroll= async(req , res)=>{
-    console.log("hello from the all employes");
-    console.log(req.path , req.method);
+
      try{
         const pays = await Payroll.find({completed : false});
-        console.log(pays);
         res.json({succeed : true , pays});
      }
      catch(err){
@@ -86,12 +81,11 @@ const getAllPayroll= async(req , res)=>{
      }
 }
 const getPayrollUser= async(req , res)=>{
-    console.log("hello from the all employes");
-    console.log(req.path , req.method);
+  
     const userid =  req.user._id;
      try{
         const pays = await Payroll.find({userid});
-        console.log(pays);
+      
         res.json({succeed : true , pays});
      }
      catch(err){

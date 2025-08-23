@@ -55,14 +55,14 @@ const showDetailLeave = async(req , res) =>{
 }
 const giveLeave = async (req , res) =>{
 
-    console.log(req.path , req.method)
+   
     const leaveid = req.params.leaveid ;
     
-    console.log(leaveid);
+
     try {
-        console.log("hello")
+        
         const leave = await LeaveRequest.findByIdAndUpdate({_id : leaveid} , {status :  "accepted" , completed : true} , {new : true});
-        console.log(leave);
+        
 
         res.json({succeed : true , leave})
     }
@@ -83,11 +83,11 @@ const refuseLeave = async (req , res) =>{
     }
 }
 const getAllLeaves = async(req , res)=>{
-    console.log("hello from the all employes");
-    console.log(req.path , req.method);
+    
+   
      try{
         const leaves = await LeaveRequest.find({completed : false});
-        console.log(leaves);
+        
         res.json({succeed : true , leaves});
      }
      catch(err){
@@ -96,13 +96,13 @@ const getAllLeaves = async(req , res)=>{
      }
 }
 const getLeavellUser= async(req , res)=>{
-    console.log("hello from the all leaves for specifiec user" , req.user._id);
-    console.log(req.path , req.method);
+  
+    
     const {_id} =  req.user;
-    console.log(_id)
+   
      try{
         const leaves = await LeaveRequest.find({userid : _id });
-        console.log(leaves);
+    
         res.json({succeed : true , leaves});
      }
      catch(err){

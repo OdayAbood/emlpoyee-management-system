@@ -6,13 +6,15 @@ import Home from '../components/Home'
 import NavBar from '../components/NavBar'
 import Leaves from './Leaves'
 import Payroll from './Payroll'
-import Setting from './Setting'
+// import Setting from './Setting'
+import Employees from './Employees'
 import NewEmployee from './NewEmployee'
 import AllEmployee from './AllEmployee'
 import PayEmp from '../employeeUi/PayEmp'
 import LeavesEmp from '../employeeUi/LeavesEmp'
 import  NewLeave  from '../employeeUi/NewLeave'
 import UserContextProvider, {userContext} from "../context/userContext"
+import NavDetail from '../detailEmployee/NavDetail'
 
 const IndexDash = () => {
   const {user , checkIfuser} = useContext(userContext);
@@ -25,14 +27,15 @@ const IndexDash = () => {
       <UserContextProvider>
         <BrowserRouter>
         <SideBar/>
-        <div  className="flex-1 overflow-hidden ">
+        <div  className="flex-1 overflow-hidden bg-gray-200">
           {/* <NavBar/> */}
             <Routes>
                 <Route path='/dashboard/home' element={<HomeDash/>}/>
                 <Route path='/dashboard/leaves' element={<Leaves/>}/>
-                <Route path='/dashboard/setting' element={<Setting/>}/>
+                <Route path='/dashboard/employees' element={<Employees/>}/>
                 <Route path='/dashboard/payroll/:empid' element={<Payroll/>}/>
                 <Route path='/dashboard/newemployee' element={<NewEmployee/>}/>
+                <Route path='/dashboard/employeedetail/:id' element={<NavDetail/>}/>
                 <Route path='/dashboard/allemployees' element={<AllEmployee/>}/>
                 <Route path='/dashboard/payroll' element={<PayEmp/>}/>
                 <Route path='/dashboard/leave/emp' element={<LeavesEmp/>}/>

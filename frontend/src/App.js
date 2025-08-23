@@ -1,10 +1,9 @@
 import Raact , {useContext , useEffect} from 'react'
 import IndexDash from './dashboard/IndexDash';
 import UserContextProvider , {userContext} from './context/userContext';
-import IndexUi from './UI/IndexUi';
+// import IndexUi from './UI/IndexUi';
 import Home from './components/Home';
-import NewLeave from './employeeUi/NewLeave';
-import SignIn from './authentication/SignIn';
+
 
 
 function App() {

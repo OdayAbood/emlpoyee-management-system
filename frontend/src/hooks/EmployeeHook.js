@@ -5,6 +5,7 @@ export const EmployeeHook = () => {
    const Navigate = useNavigate();
      const [isLoading , setLoading] = useState(false);
      const [employees , setEmployees] = useState([]);
+       const [emp , setEmp] = useState({});
      const newEmployee = async (user , setError)=>{
         setLoading(true);
         const res = await fetch("http://localhost:4000/api/employee/newemployee",{
@@ -52,7 +53,7 @@ export const EmployeeHook = () => {
         }
     }
     const showDetailEmp = async (employeeid)=>{
-        setLoading(true);
+        // setLoading(true);
          const res = await fetch(`http://localhost:4000/api/employee/employee/${employeeid}`,{
             method:"GET",
             headers : {"Content-Type" : "application/json"},
@@ -62,8 +63,10 @@ export const EmployeeHook = () => {
 
         setLoading(false);
         if(json.succeed){
-            console.log(json);
-        }
+            // console.log(json);
+             setEmp(json) ;
+            //  console.log(emp);
+            }
         else console.log(json);
     }
     const fireEmployee = async (employeeid)=>{
@@ -93,5 +96,5 @@ export const EmployeeHook = () => {
         if(json) console.log(json);
 
     }
-  return {newEmployee , isLoading , employees , getALLEmployees , showDetailEmp , fireEmployee , addEmployeeToTeam};
+  return {newEmployee , isLoading , employees , getALLEmployees , showDetailEmp , fireEmployee , addEmployeeToTeam , emp};
 }

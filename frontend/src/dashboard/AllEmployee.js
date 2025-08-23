@@ -28,7 +28,7 @@ const { isLoading , employees , getALLEmployees , showDetailEmp , fireEmployee }
               <div key={employee._id} className="project flex justify-between">
             <h1 className="text-main-blue font-bold">{employee.name}</h1>
             <div className="flex w-96 justify-around gap-3">
-              <button className="bluebtn" onClick={()=>{showDetailEmp(employee._id)}}>Detail</button>
+              <button className="bluebtn" onClick={()=>{Navigate(`/dashboard/employeedetail/${employee._id}`)}}>Detail</button>
               <button className="redbtn" onClick={()=>fireEmployee(employee._id)}>Fire Him</button>
               <button className="greenbtn" onClick={()=> Navigate(`/dashboard/payroll/${employee._id}`)}>Payroll</button>
             </div>

@@ -10,13 +10,12 @@ const SideBar = () => {
 
    useEffect(()=>{
     checkIfuser();
-    // console.log(user);
   },[user])
 
   return (
      <div className="w-80 bg-gray-300 justify-center flex ">
         
-          {user.role === "employee" ? (
+          {user ? (user.role === "employee" ? (
             <ul className=" w-full rounded-md mt-20">
               <li className="li-sidebar"><NavLink to="/" className="link-nav">Home</NavLink></li>
               <li className="li-sidebar"><NavLink to="/dashboard/leave/emp" className="link-nav">Leaves Emp</NavLink></li>
@@ -27,8 +26,8 @@ const SideBar = () => {
               <li className="li-sidebar"><NavLink to="/" className="link-nav">Home</NavLink></li>
                 <li className="li-sidebar"><NavLink to="/dashboard/home" className="link-nav">Home Dashboard</NavLink></li>
                 <li className="li-sidebar"><NavLink to="/dashboard/leaves" className="link-nav">Leaves Request</NavLink></li>
-                <li className="li-sidebar"><NavLink to="/dashboard/setting" className="link-nav">Setting</NavLink></li>      
-            </ul>)}
+                <li className="li-sidebar"><NavLink to="/dashboard/employees" className="link-nav">Employees</NavLink></li>      
+            </ul>)) : (null)}
        
     
       </div>

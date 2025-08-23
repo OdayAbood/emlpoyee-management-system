@@ -23,7 +23,7 @@ const PayEmp = () => {
  
            {(payrolls.length !== 0) ? (payrolls.map(pay =>{
              return( 
-               <div className="project flex justify-between">
+               <div className="project flex justify-between" key={pay._id}>
              <h1 className="text-main-blue h-full font-bold border-r-2 border-gray-200 text-center  w-16 ">{pay.salary}</h1>
              <h1 className="text-main-blue h-full font-bold border-r-2 border-gray-200 text-center  translate-x-6 w-16">{pay.bounce}</h1>            
              <h1 className="text-main-blue h-full font-bold border-r-2 border-gray-200 text-center  translate-x-6 w-16">{pay.salaryDeduction}</h1>            

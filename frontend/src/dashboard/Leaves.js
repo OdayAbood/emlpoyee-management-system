@@ -18,7 +18,7 @@ const Leaves = () => {
             return(
               <div className="project flex justify-between" key={leave._id}>
             <h1 className="text-main-blue font-bold">{leave.name}</h1>
-            <h1 className="text-main-blue font-bold translate-x-6">{leave.content}</h1> 
+            <h1 className="text-main-blue font-bold translate-x-6 w-72 text-wrap">{leave.content}</h1> 
             <div className="flex  justify-around gap-3">
               <button className="redbtn" onClick={()=> acceptLeave(leave._id)}>Accept</button>            
               <button className="greenbtn" onClick={()=> refuseLeave(leave._id)}>Refuse</button>

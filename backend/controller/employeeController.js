@@ -9,10 +9,6 @@ const bcrypt = require("bcrypt")
 const newEmployee = async (req , res) =>{
     const {name , password , email} = req.body;
 
-    console.log(req.body);
-
-    console.log(req.body)
-
     if(!name || !email) return res.json({succeed : false , mess:"All fields Are required"});
     if(password.length < 6 || !password) return res.json({succeed : false , mess:"The password should be at least 6 charecters" }); 
 
@@ -57,7 +53,7 @@ const fireEmployee = async (req ,res) =>{
 }
 const showDetailEmp = async(req , res) =>{
        const  employeeid = req.params.employeeid ; 
-          console.log(req.path , req.method);
+          
        try {
          const employee = await User.findById({_id : employeeid}).select("-password");
 
@@ -72,11 +68,11 @@ const showDetailEmp = async(req , res) =>{
        }
 }
 const getALLEmployees = async(req , res)=>{
-    console.log("hello from the all employes");
-    console.log(req.path , req.method);
+   
+  
      try{
         const employees = await User.find({role : "employee" , employee:true});
-        console.log(employees);
+        
         res.json({succeed : true , employees});
      }
      catch(err){
