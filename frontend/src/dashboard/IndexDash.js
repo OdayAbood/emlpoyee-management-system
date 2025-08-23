@@ -39,7 +39,7 @@ const IndexDash = () => {
                 <Route path='/dashboard/allemployees' element={user && user.role === "owner" ? (<AllEmployee/>) : (<Home/>)}/>
                 <Route path='/dashboard/payroll' element={user && user.role === "employee" ? (<PayEmp/>):(<Home/>)}/>
                 <Route path='/dashboard/leave/emp' element={user && user.role === "employee" ? (<LeavesEmp/>):(<Home/>)}/>
-                <Route path='/leave/new' element={user && user.role === "owner" ? (<NewLeave/>) : (<Home/>)}/>
+                <Route path='/leave/new' element={user && user.role === "employee" ? (<NewLeave/>) : (<Home/>)}/>
                 <Route path='/' element={<Home/>}/>
 
             </Routes>

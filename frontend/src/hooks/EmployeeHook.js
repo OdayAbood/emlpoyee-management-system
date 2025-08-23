@@ -53,6 +53,7 @@ export const EmployeeHook = () => {
         }
     }
     const showDetailEmp = async (employeeid)=>{
+        
         // setLoading(true);
          const res = await fetch(`http://localhost:4000/api/employee/employee/${employeeid}`,{
             method:"GET",
