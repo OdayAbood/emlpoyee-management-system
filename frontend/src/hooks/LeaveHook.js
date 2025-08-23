@@ -38,7 +38,7 @@ export const LeaveHook = () => {
         })
         const json = await res.json();
 
-        console.log(json);
+      
 
         if(json.succeed){
            
@@ -54,7 +54,7 @@ export const LeaveHook = () => {
      const acceptLeave = async (id)=>{
         setLoading(true);
 
-        console.log(id);
+        
            const res = await fetch(`http://localhost:4000/api/leave/accept/${id}`,{
             method : "PATCH",
                headers : {
@@ -64,7 +64,7 @@ export const LeaveHook = () => {
         })
         const json = await res.json();
 
-        console.log(json);
+       
 
         if(json.succeed){
            
@@ -89,7 +89,7 @@ export const LeaveHook = () => {
         })
         const json = await res.json();
 
-        console.log(json);
+        
 
         if(json.succeed){
            
@@ -137,7 +137,6 @@ export const LeaveHook = () => {
         })
         const json = await res.json();
      
-        console.log(json);
      
         if(json.succeed){
            
@@ -163,7 +162,6 @@ export const LeaveHook = () => {
         })
         const json = await res.json();
      
-        console.log(json);
      
         if(json.succeed){
            

@@ -30,16 +30,16 @@ const IndexDash = () => {
         <div  className="flex-1 overflow-hidden bg-gray-200">
           {/* <NavBar/> */}
             <Routes>
-                <Route path='/dashboard/home' element={<HomeDash/>}/>
-                <Route path='/dashboard/leaves' element={<Leaves/>}/>
-                <Route path='/dashboard/employees' element={<Employees/>}/>
-                <Route path='/dashboard/payroll/:empid' element={<Payroll/>}/>
-                <Route path='/dashboard/newemployee' element={<NewEmployee/>}/>
-                <Route path='/dashboard/employeedetail/:id' element={<NavDetail/>}/>
-                <Route path='/dashboard/allemployees' element={<AllEmployee/>}/>
-                <Route path='/dashboard/payroll' element={<PayEmp/>}/>
-                <Route path='/dashboard/leave/emp' element={<LeavesEmp/>}/>
-                <Route path='/leave/new' element={<NewLeave/>}/>
+                <Route path='/dashboard/home' element={user && user.role === "owner" ? (<HomeDash/>):(<Home/>)}/>
+                <Route path='/dashboard/leaves' element={user && user.role === "owner" ? (<Leaves/>):(<LeavesEmp/>)}/>
+                <Route path='/dashboard/employees' element={user && user.role === "owner" ? (<Employees/>):(<Home/>)}/>
+                <Route path='/dashboard/payroll/:empid' element={user && user.role === "owner" ? (<Payroll/>) : (<PayEmp/>)}/>
+                <Route path='/dashboard/newemployee' element={user && user.role === "owner" ? (<NewEmployee/>) : (<Home/>)}/>
+                <Route path='/dashboard/employeedetail/:id' element={user && user.role === "owner" ? (<NavDetail/>) : (<Home/>)}/>
+                <Route path='/dashboard/allemployees' element={user && user.role === "owner" ? (<AllEmployee/>) : (<Home/>)}/>
+                <Route path='/dashboard/payroll' element={user && user.role === "employee" ? (<PayEmp/>):(<Home/>)}/>
+                <Route path='/dashboard/leave/emp' element={user && user.role === "employee" ? (<LeavesEmp/>):(<Home/>)}/>
+                <Route path='/leave/new' element={user && user.role === "owner" ? (<NewLeave/>) : (<Home/>)}/>
                 <Route path='/' element={<Home/>}/>
 
             </Routes>
