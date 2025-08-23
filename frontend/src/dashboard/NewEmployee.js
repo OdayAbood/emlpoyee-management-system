@@ -22,7 +22,7 @@ const NewEmployee = ()=>{
             <label className="form-label">FullName</label>
             <input  className="form-input" type='text' value={name} onChange={(e)=>{setName(e.target.value)}}  onFocus={()=>{setError("")}}/>
             <label className="form-label ">Email</label>
-            <input className="form-input m-auto" type='text' value={email} onChange={(e)=>{setEmail(e.target.value)}}  onFocus={()=>{setError("")}} />
+            <input className="form-input m-auto" type='email' value={email} onChange={(e)=>{setEmail(e.target.value)}}  onFocus={()=>{setError("")}} />
             <label className="form-label ">PassWord</label>
             <input className="form-input" type='password' value={password} onChange={(e)=>{setPassword(e.target.value)}}  onFocus={()=>{setError("")}}   />
             <div className={error === "" ? (null) : ("error")}>{error}</div>

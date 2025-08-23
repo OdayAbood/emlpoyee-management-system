@@ -52,7 +52,7 @@ const Payroll = () => {
           type="text"
           name="amount"
           placeholder="Amount"
-          value={salary.amount}
+          
           onChange={(e)=>{setSalary(+e.target.value)}}
           className={inputStyle}
         />
@@ -61,7 +61,7 @@ const Payroll = () => {
           type="text"
           name="description"
           placeholder="Description"
-          value={message}
+         
           onChange={(e)=>{setMessage(e.target.value)}}
           className={inputStyle}
         />
@@ -76,7 +76,7 @@ const Payroll = () => {
           type="text"
           name="amount"
           placeholder="Amount"
-          value={bounce.amount}
+        
        onChange={(e)=>{setBonus(+e.target.value)}}
           className={inputStyle}
         />
@@ -85,7 +85,7 @@ const Payroll = () => {
           type="text"
           name="description"
           placeholder="Description"
-          value={message}
+        
        onChange={(e)=>{setMessage(e.target.value)}}
           className={inputStyle}
         />
@@ -100,7 +100,7 @@ const Payroll = () => {
           type="text"
           name="amount"
           placeholder="Amount"
-          value={ salaryDeduction .amount}
+        
           onChange={(e)=>{setsalaryDeduction(+e.target.value)}}
           className={inputStyle}
         />
@@ -109,7 +109,6 @@ const Payroll = () => {
           type="text"
           name="description"
           placeholder="Description"
-          value={ salaryDeduction .description}
           onChange={(e)=>{setMessage(e.target.value)}}
           className={inputStyle}
         />
