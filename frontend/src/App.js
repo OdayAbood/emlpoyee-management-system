@@ -3,6 +3,8 @@ import IndexDash from './dashboard/IndexDash';
 import UserContextProvider , {userContext} from './context/userContext';
 // import IndexUi from './UI/IndexUi';
 import Home from './components/Home';
+import NotFound from './components/NotFound';
+import Banded from './components/Banded';
 
 
 
@@ -18,10 +20,11 @@ function App() {
   return (
     <div className="App flex">     
     <UserContextProvider>
-      {user ? ((user.role === "user" || user.role === "firedemployee") ? (<Home/>) : (<IndexDash/>)) : (<Home/>)}
+      {user ? (user.banded === false ? ((user.role === "user" || user.role === "firedemployee") ? (<Home/>) : (<IndexDash/>)) : (<Banded/>)) : (<Home/>)}
       {/* <SignIn/>
       <NewLeave/> */}
-    </UserContextProvider>
+     </UserContextProvider>
+
     </div>
   );
 }

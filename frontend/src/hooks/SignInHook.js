@@ -18,7 +18,7 @@ export const SignInHook = ()=>{
             setLoading(false);
             console.log(json)
             // Navigate("/hometask");
-            // window.location.reload();
+            window.location.reload();
         }
         if(json.succeed === false){
             setLoading(false);

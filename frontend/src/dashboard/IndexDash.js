@@ -15,6 +15,7 @@ import LeavesEmp from '../employeeUi/LeavesEmp'
 import  NewLeave  from '../employeeUi/NewLeave'
 import UserContextProvider, {userContext} from "../context/userContext"
 import NavDetail from '../detailEmployee/NavDetail'
+import NotFound from '../components/NotFound'
 
 const IndexDash = () => {
   const {user , checkIfuser} = useContext(userContext);
@@ -30,16 +31,16 @@ const IndexDash = () => {
         <div  className="flex-1 overflow-hidden bg-gray-200">
           {/* <NavBar/> */}
             <Routes>
-                <Route path='/dashboard/home' element={user && user.role === "owner" ? (<HomeDash/>):(<Home/>)}/>
-                <Route path='/dashboard/leaves' element={user && user.role === "owner" ? (<Leaves/>):(<LeavesEmp/>)}/>
-                <Route path='/dashboard/employees' element={user && user.role === "owner" ? (<Employees/>):(<Home/>)}/>
-                <Route path='/dashboard/payroll/:empid' element={user && user.role === "owner" ? (<Payroll/>) : (<PayEmp/>)}/>
-                <Route path='/dashboard/newemployee' element={user && user.role === "owner" ? (<NewEmployee/>) : (<Home/>)}/>
-                <Route path='/dashboard/employeedetail/:id' element={user && user.role === "owner" ? (<NavDetail/>) : (<Home/>)}/>
-                <Route path='/dashboard/allemployees' element={user && user.role === "owner" ? (<AllEmployee/>) : (<Home/>)}/>
-                <Route path='/dashboard/payroll' element={user && user.role === "employee" ? (<PayEmp/>):(<Home/>)}/>
-                <Route path='/dashboard/leave/emp' element={user && user.role === "employee" ? (<LeavesEmp/>):(<Home/>)}/>
-                <Route path='/leave/new' element={user && user.role === "employee" ? (<NewLeave/>) : (<Home/>)}/>
+                <Route path='/dashboard/home' element={user && user.role === "owner" ? (<HomeDash/>):(<NotFound/>)}/>
+                <Route path='/dashboard/leaves' element={user && user.role === "owner" ? (<Leaves/>):(<NotFound/>)}/>
+                <Route path='/dashboard/employees' element={user && user.role === "owner" ? (<Employees/>):(<NotFound/>)}/>
+                <Route path='/dashboard/payroll/:empid' element={user && user.role === "owner" ? (<Payroll/>) : (<NotFound/>)}/>
+                <Route path='/dashboard/newemployee' element={user && user.role === "owner" ? (<NewEmployee/>) : (<NotFound/>)}/>
+                <Route path='/dashboard/employeedetail/:id' element={user && user.role === "owner" ? (<NavDetail/>) : (<NotFound/>)}/>
+                <Route path='/dashboard/allemployees' element={user && user.role === "owner" ? (<AllEmployee/>) : (<NotFound/>)}/>
+                <Route path='/dashboard/payroll' element={user && user.role === "employee" ? (<PayEmp/>):(<NotFound/>)}/>
+                <Route path='/dashboard/leave/emp' element={user && user.role === "employee" ? (<LeavesEmp/>):(<NotFound/>)}/>
+                <Route path='/leave/new' element={user && user.role === "employee" ? (<NewLeave/>) : (<NotFound/>)}/>
                 <Route path='/' element={<Home/>}/>
 
             </Routes>
