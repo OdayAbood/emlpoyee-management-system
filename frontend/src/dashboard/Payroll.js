@@ -6,7 +6,7 @@ import {PayrollHook} from "../hooks/PayrollHook"
 
 const Payroll = () => {
   const {empid} = useParams();
-  const  { isLoading , payrolls , addBounce , addSalary , addSalaryDeduction , getAllPayroll } = PayrollHook();
+  const  { isLoading , addBounce , addSalary , addSalaryDeduction  } = PayrollHook();
   const [salary , setSalary] = useState(0);
   const [error , setError] = useState("");
   const [bounce , setBonus] = useState(0);
@@ -31,7 +31,7 @@ const Payroll = () => {
   const handleSubmitD = (e) => {
         e.preventDefault();
     console.log(deductionData)
-    addSalaryDeduction(empid , bounceData , setError)
+    addSalaryDeduction(empid , deductionData , setError)
   };
 
   const formStyle = "bg-white shadow-md rounded px-8 pt-6 pb-8 mb-6";

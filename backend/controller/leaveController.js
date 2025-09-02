@@ -110,4 +110,18 @@ const getLeavellUser= async(req , res)=>{
          res.status(404).json({succeed : false , err  , mess:"hello from the all employes"});
      }
 }
-module.exports = {newLeave , deleteLeave , giveProjectToTeam , showDetailLeave  , giveLeave , refuseLeave , getAllLeaves , getLeavellUser} ;
+const recentLeaves = async (req , res)=>{
+    try{
+        const leaves = await LeaveRequest.find();
+        const numOfLeaves = leaves.length ;
+        const pendLeaves =  await LeaveRequest.find({completed : false});
+        const numPfPendLeaves = pendLeaves.length;
+        const recentLeaves = await LeaveRequest.find().sort({createdAt : -1}).limit(4);
+
+        res.json({succeed : true , numOfLeaves , numPfPendLeaves , recentLeaves});
+    }
+    catch(err){
+        res.json({succeed : false , err})
+    }
+}
+module.exports = {newLeave , deleteLeave , giveProjectToTeam , showDetailLeave  , giveLeave , refuseLeave , getAllLeaves , getLeavellUser , recentLeaves} ;

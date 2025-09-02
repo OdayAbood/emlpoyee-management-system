@@ -10,7 +10,7 @@ export const PayrollHook= () => {
 
         console.log("id : " , id , salary)
 
-        const res = await fetch(`http://localhost:4000/api/payroll/update/salary/${id}`, {
+        const res = await fetch(`${process.env.REACT_APP_BACKEND_URL}/api/payroll/update/salary/${id}`, {
             method : "PATCH",
             credentials : "include" ,
             headers : {
@@ -26,6 +26,7 @@ console.log(res);
         setLoading(false);
     if(json.succeed){
         console.log(json);
+         window.location.reload();
     }
      if(json.succeed === false){
             setLoading(false);
@@ -36,7 +37,7 @@ console.log(res);
      const addBounce = async (id , bounce , setError)=>{
         setLoading(true)
 
-        const res = await fetch(`http://localhost:4000/api/payroll/bounce/add/${id}`, {
+        const res = await fetch(`${process.env.REACT_APP_BACKEND_URL}/api/payroll/bounce/add/${id}`, {
             method : "POST",
             credentials : "include" ,
             headers : {
@@ -50,6 +51,7 @@ console.log(res);
         setLoading(false);
     if(json.succeed){
         console.log(json);
+        window.location.reload();
     }
      if(json.succeed === false){
             setLoading(false);
@@ -58,9 +60,10 @@ console.log(res);
         }
      }
      const addSalaryDeduction = async (id , salaryDeduction , setError)=>{
-        setLoading(true)
+        setLoading(true);
 
-        const res = await fetch(`http://localhost:4000/api/payroll/deduction/add/${id}`, {
+        console.log(salaryDeduction);
+        const res = await fetch(`${process.env.REACT_APP_BACKEND_URL}/api/payroll/deduction/add/${id}`, {
             method : "POST",
             credentials : "include" ,
             headers : {
@@ -72,8 +75,10 @@ console.log(res);
         const json = await res.json();
 
         setLoading(false);
+        console.log(json)
     if(json.succeed){
         console.log(json);
+         window.location.reload();
     }
      if(json.succeed === false){
             setLoading(false);
@@ -83,7 +88,7 @@ console.log(res);
      }
      const getAllPayroll = async ()=>{
           setLoading(true)
-           const res = await await fetch(`http://localhost:4000/api/payroll/payrolls`,{
+           const res = await await fetch(`${process.env.REACT_APP_BACKEND_URL}/api/payroll/payrolls`,{
             method : "GET",
             headers : {
                 'Content-Type' : 'application/json'
@@ -109,7 +114,7 @@ console.log(res);
     }
     const getPayrollUser = async ()=>{
          setLoading(true)
-          const res = await await fetch(`http://localhost:4000/api/payroll/payrolls/user`,{
+          const res = await await fetch(`${process.env.REACT_APP_BACKEND_URL}/api/payroll/payrolls/user`,{
            method : "GET",
            headers : {
                 'Content-Type' : 'application/json'

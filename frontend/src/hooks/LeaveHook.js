@@ -3,10 +3,11 @@ import React , {useState} from 'react'
 export const LeaveHook = () => {
      const [isLoading , setLoading] = useState(false);
      const [leaves , setLeaves] = useState([]);
+            const [recentLeave , setRecent] = useState(null);
 
      const newLeave = async (leave , setError)=>{
             setLoading(true);
-        const res = await fetch("http://localhost:4000/api/leave/newleave",{
+        const res = await fetch(`${process.env.REACT_APP_BACKEND_URL}/api/leave/newleave`,{
             method : "POST",
             credentials : 'include',
             headers : {"Content-Type" : "application/json"} ,
@@ -29,7 +30,7 @@ export const LeaveHook = () => {
      }
      const deleteLeave = async (id)=>{
         setLoading(true);
-            const res = await fetch(`http://localhost:4000/api/leave/delete/${id}`,{
+            const res = await fetch(`${process.env.REACT_APP_BACKEND_URL}/api/leave/delete/${id}`,{
             method : "DELETE",
             headers : {
                 'Content-Type' : 'application/json'
@@ -55,7 +56,7 @@ export const LeaveHook = () => {
         setLoading(true);
 
         
-           const res = await fetch(`http://localhost:4000/api/leave/accept/${id}`,{
+           const res = await fetch(`${process.env.REACT_APP_BACKEND_URL}/api/leave/accept/${id}`,{
             method : "PATCH",
                headers : {
                 'Content-Type' : 'application/json'
@@ -80,7 +81,7 @@ export const LeaveHook = () => {
      }
      const refuseLeave = async (id)=>{
          setLoading(true)
-           const res = await fetch(`http://localhost:4000/api/leave/refuse/${id}`,{
+           const res = await fetch(`${process.env.REACT_APP_BACKEND_URL}/api/leave/refuse/${id}`,{
             method : "PATCH",
                headers : {
                 'Content-Type' : 'application/json'
@@ -104,7 +105,7 @@ export const LeaveHook = () => {
      }
      const showDetailLeave = async (id)=>{
          setLoading(true)
-           const res = await fetch(`http://localhost:4000/api/leave/${id}`,{
+           const res = await fetch(`${process.env.REACT_APP_BACKEND_URL}/api/leave/${id}`,{
             method : "GET",
                headers : {
                 'Content-Type' : 'application/json'
@@ -128,7 +129,7 @@ export const LeaveHook = () => {
     }
     const getAllLeaves = async ()=>{
          setLoading(true)
-           const res = await fetch(`http://localhost:4000/api/leave/allleavess`,{
+           const res = await fetch(`${process.env.REACT_APP_BACKEND_URL}/api/leave/allleavess`,{
             method : "GET",
                headers : {
                 'Content-Type' : 'application/json'
@@ -153,7 +154,7 @@ export const LeaveHook = () => {
      }
      const getLeaveUser = async ()=>{
         setLoading(true)
-           const res = await fetch(`http://localhost:4000/api/leave/leaves/user`,{
+           const res = await fetch(`${process.env.REACT_APP_BACKEND_URL}/api/leave/leaves/user`,{
             method : "GET",
                headers : {
                 'Content-Type' : 'application/json'
@@ -176,8 +177,26 @@ export const LeaveHook = () => {
         }
 
      }
+         const recentLeaves = async ()=>{
+        
+        // setLoading(true);
+         const res = await fetch(`${process.env.REACT_APP_BACKEND_URL}/api/leave/recent`,{
+            method:"GET",
+            headers : {"Content-Type" : "application/json"},
+            credentials : 'include'
+        })
+        const json = await res.json();
 
-     return {newLeave , isLoading , leaves , deleteLeave , acceptLeave , refuseLeave , showDetailLeave , getAllLeaves , getLeaveUser}
+        setLoading(false);
+        if(json.succeed){
+            // console.log(json);
+             setRecent(json)
+            //  console.log(emp);
+            }
+        else console.log(json);
+    }
+
+     return {newLeave , isLoading , leaves , deleteLeave , acceptLeave , refuseLeave , showDetailLeave , getAllLeaves , getLeaveUser , recentLeaves , recentLeave}
     }
 
 

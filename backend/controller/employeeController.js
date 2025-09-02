@@ -80,4 +80,23 @@ const getALLEmployees = async(req , res)=>{
          res.status(404).json({succeed : false , err  , mess:"hello from the all employes"});
      }
 }
-module.exports = {newEmployee, fireEmployee , showDetailEmp , getALLEmployees};
+
+const recentsEmployee = async(req , res)=>{
+    console.log("hello from recent employee")
+    try {
+
+        const employees = await User.find({role : "employee"}).sort({createdAt : -1}).limit(4);
+        const Emp = await User.find({role : "employee"});
+        const numberOfEmp = Emp.length
+        const FirEmp = await User.find({role : "firedemployee"});
+        const numOfFirEmp = FirEmp.length
+        
+        res.json({succeed : true , employees , numOfFirEmp , numberOfEmp});
+
+        console.log(employees.length)
+    }
+    catch(err){
+        res.json({succeed : false , err});
+    }
+}
+module.exports = {newEmployee, fireEmployee , showDetailEmp , getALLEmployees ,  recentsEmployee};

@@ -39,10 +39,12 @@ const addSalaryDeduction = async (req , res)=>{
     const {salaryDeduction , message} = req.body ;
     const userid = req.params.userid ;
 
+    console.log(req.path , req.body)
+
     try {
         if(!salaryDeduction || !message) return res.json({succeed : false , mess: "All fields are required"});
 
-         const prePay =  await Payroll.findById({userid});
+         const prePay =  await Payroll.findOne({userid});
 
         const preDed = prePay.salaryDeduction;
 

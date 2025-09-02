@@ -6,9 +6,10 @@ export const EmployeeHook = () => {
      const [isLoading , setLoading] = useState(false);
      const [employees , setEmployees] = useState([]);
        const [emp , setEmp] = useState({});
+       const [recent , setRecent] = useState(null);
      const newEmployee = async (user , setError)=>{
         setLoading(true);
-        const res = await fetch("http://localhost:4000/api/employee/newemployee",{
+        const res = await fetch(`${process.env.REACT_APP_BACKEND_URL}/api/employee/newemployee`,{
             method : "POST",
             credentials : 'include',
             headers : {"Content-Type" : "application/json"} ,
@@ -32,7 +33,7 @@ export const EmployeeHook = () => {
     const getALLEmployees = async ()=>{
            setLoading(true);
            
-        const res = await fetch("http://localhost:4000/api/employee/employees",{
+        const res = await fetch(`${process.env.REACT_APP_BACKEND_URL}/api/employee/employees`,{
             method:"GET",
             headers : {"Content-Type" : "application/json"},
             credentials : 'include'
@@ -55,7 +56,7 @@ export const EmployeeHook = () => {
     const showDetailEmp = async (employeeid)=>{
         
         // setLoading(true);
-         const res = await fetch(`http://localhost:4000/api/employee/employee/${employeeid}`,{
+         const res = await fetch(`${process.env.REACT_APP_BACKEND_URL}/api/employee/employee/${employeeid}`,{
             method:"GET",
             headers : {"Content-Type" : "application/json"},
             credentials : 'include'
@@ -70,8 +71,26 @@ export const EmployeeHook = () => {
             }
         else console.log(json);
     }
+    const recentEmployee = async ()=>{
+        
+        // setLoading(true);
+         const res = await fetch(`${process.env.REACT_APP_BACKEND_URL}/api/employee/recent`,{
+            method:"GET",
+            headers : {"Content-Type" : "application/json"},
+            credentials : 'include'
+        })
+        const json = await res.json();
+
+        setLoading(false);
+        if(json.succeed){
+            // console.log(json);
+             setRecent(json)
+            //  console.log(emp);
+            }
+        else console.log(json);
+    }
     const fireEmployee = async (employeeid)=>{
-         const res = await fetch(`http://localhost:4000/api/employee/fire/${employeeid}`,{
+         const res = await fetch(`${process.env.REACT_APP_BACKEND_URL}/api/employee/fire/${employeeid}`,{
             method:"PATCH",
             headers : {"Content-Type" : "application/json"},
             credentials : 'include'
@@ -84,7 +103,7 @@ export const EmployeeHook = () => {
 
     }
     const addEmployeeToTeam = async (teamid , employeeid)=>{
-         const res = await fetch(`http://localhost:4000/api/addemployeetoteam/${employeeid}`,{
+         const res = await fetch(`${process.env.REACT_APP_BACKEND_URL}/api/addemployeetoteam/${employeeid}`,{
             method:"PATCH",
             headers : {"Content-Type" : "application/json"},
             credentials : 'include' ,
@@ -97,5 +116,5 @@ export const EmployeeHook = () => {
         if(json) console.log(json);
 
     }
-  return {newEmployee , isLoading , employees , getALLEmployees , showDetailEmp , fireEmployee , addEmployeeToTeam , emp};
+  return {newEmployee , isLoading , employees , getALLEmployees , showDetailEmp , fireEmployee , addEmployeeToTeam , emp , recent , recentEmployee};
 }

@@ -5,6 +5,7 @@ import UserContextProvider , {userContext} from './context/userContext';
 import Home from './components/Home';
 import NotFound from './components/NotFound';
 import Banded from './components/Banded';
+import WidthErr from './components/WidthErr';
 
 
 
@@ -20,7 +21,14 @@ function App() {
   return (
     <div className="App flex">     
     <UserContextProvider>
-      {user ? (user.banded === false ? ((user.role === "user" || user.role === "firedemployee") ? (<Home/>) : (<IndexDash/>)) : (<Banded/>)) : (<Home/>)}
+      {
+        window.innerWidth >= 1360 ? (
+          user ? (user.banded === false ? ((user.role === "user" || user.role === "firedemployee") ? (<Home/>) : (<IndexDash/>)) : (<Banded/>)) : (<Home/>)
+        ):(
+          <WidthErr/>
+        )
+      }
+      
       {/* <SignIn/>
       <NewLeave/> */}
      </UserContextProvider>

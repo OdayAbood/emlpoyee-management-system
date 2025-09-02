@@ -2,7 +2,7 @@ const express = require("express");
 
 const router = express.Router();
 
-const {newLeave , deleteLeave , giveProjectToTeam , showDetailLeave , getAllLeaves, giveLeave, refuseLeave, getLeavellUser} = require("../controller/leaveController");
+const {newLeave , deleteLeave , giveProjectToTeam , showDetailLeave , getAllLeaves, giveLeave, refuseLeave, getLeavellUser , recentLeaves} = require("../controller/leaveController");
 
 const requireOwner = require("../middleware/requireOwner");
 
@@ -19,7 +19,9 @@ router.patch("/accept/:leaveid" ,requireOwner , giveLeave );
 router.patch("/refuse/:leaveid" ,requireOwner , refuseLeave );
 
 // router.patch("/toteam/:projectid" ,requireOwner ,giveProjectToTeam);
-router.get("/leaves/user" , requireAuth ,getLeavellUser )
+router.get("/leaves/user" , requireAuth ,getLeavellUser );
+
+router.get("/recent" , requireOwner ,recentLeaves);
 
 router.get("/:leaveid" ,requireOwner , showDetailLeave );
 
