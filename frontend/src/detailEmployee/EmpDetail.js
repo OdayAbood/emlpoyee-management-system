@@ -12,16 +12,7 @@ const EmpDetail = ({user}) => {
          Employee ID : {user._id}  
         </div>
         <div className=" font-bold w-full flex  box-border p-3 my-2 border-b-4 border-hover">
-          Number Of Leaves :  {}
-        </div>
-        <div className=" font-bold w-full flex  box-border p-3 my-2 border-b-4 border-hover">
           Employee Email : {user.email}
-        </div>
-        <div className=" font-bold w-full flex  box-border p-3 my-2 border-b-4 border-hover">
-          Number Of Work Tasks : 
-        </div>
-        <div className=" font-bold w-full flex  box-border p-3 my-2 border-b-4 border-hover">
-          Number Of Personal Tasks : 
         </div>
       </div>) : (null)}
      
